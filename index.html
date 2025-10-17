@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberCrypt - Classical Encryption Lab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CyberCrypt - Classical Encryption Methods....</h1>
+            <p class="subtitle">Secure your messages with classical cryptography algorithms</p>
+        </header>
+        
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-keyboard card-header-icon"></i>
+                <h2>Input</h2>
+            </div>
+            <div class="card-body">
+                <div class="form-group">
+                    <label for="plaintext">Enter Text:</label>
+                    <textarea id="plaintext" placeholder="Enter your text here..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cipher">Select Cipher:</label>
+                    <select id="cipher">
+                        <option value="caesar">Caesar Cipher</option>
+                        <option value="playfair">Playfair Cipher</option>
+                        <option value="monoalphabetic">Monoalphabetic Cipher</option>
+                        <option value="vigenere">Vigenère Cipher</option>
+                        <option value="railfence">Rail Fence Cipher</option>
+                        <option value="rowcolumn">Row-Column Transposition</option>
+                        <option value="sdes">SDES (Simplified DES)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="key">Key:</label>
+                    <input type="text" id="key" placeholder="Enter encryption key">
+                    <p class="help-text" id="keyHelp">Key format depends on the selected cipher.</p>
+                </div>
+                
+                <div class="toggle-container">
+                    <span class="toggle-label">Multi-Layer Encryption:</span>
+                    <label class="toggle">
+                        <input type="checkbox" id="multilayerToggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                
+                <div id="multilayerOptions" class="multilayer-options">
+                    <div class="checkbox-group">
+                        <div class="checkbox-container">
+                            <input type="checkbox" id="layer-caesar" value="caesar">
+                            <label for="layer-caesar">Caesar Cipher</label>
+                        </div>
+                        <div class="checkbox-container">
+                            <input type="checkbox" id="layer-playfair" value="playfair">
+                            <label for="layer-playfair">Playfair Cipher</label>
+                        </div>
+                        <div class="checkbox-container">
+                            <input type="checkbox" id="layer-monoalphabetic" value="monoalphabetic">
+                            <label for="layer-monoalphabetic">Monoalphabetic Cipher</label>
+                        </div>
+                        <div class="checkbox-container">
+                            <input type="checkbox" id="layer-vigenere" value="vigenere">
+                            <label for="layer-vigenere">Vigenère Cipher</label>
+                        </div>
+                        <div class="checkbox-container">
+                            <input type="checkbox" id="layer-railfence" value="railfence">
+                            <label for="layer-railfence">Rail Fence Cipher</label>
+                        </div>
+                        <div class="checkbox-container">
+                            <input type="checkbox" id="layer-rowcolumn" value="rowcolumn">
+                            <label for="layer-rowcolumn">Row-Column Transposition</label>
+                        </div>
+                        <div class="checkbox-container">
+                            <input type="checkbox" id="layer-sdes" value="sdes">
+                            <label for="layer-sdes">SDES (Simplified DES)</label>
+                        </div>
+                    </div>
+                    
+                    <div id="multiLayerKeys" class="key-inputs">
+                        <!-- Dynamic key inputs will be added here by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="error-message" id="errorMessage"></div>
+                
+                <div class="btn-group">
+                    <button class="btn btn-primary" id="encryptBtn">
+                        <i class="fas fa-lock btn-icon"></i>Encrypt
+                    </button>
+                    <button class="btn btn-secondary" id="decryptBtn">
+                        <i class="fas fa-unlock btn-icon"></i>Decrypt
+                    </button>
+                    <button class="btn btn-danger" id="clearBtn">
+                        <i class="fas fa-trash-alt btn-icon"></i>Clear
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-file-alt card-header-icon"></i>
+                <h2>Output</h2>
+            </div>
+            <div class="card-body">
+                <div class="result-area" id="result"></div>
+                <button class="btn btn-outline" id="copyBtn">
+                    <i class="fas fa-copy btn-icon"></i>Copy to Clipboard
+                </button>
+            </div>
+        </div>
+    
+        
+        <footer>
+            <p>CyberCrypt - Classical Encryption Lab &copy; 2025</p>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
